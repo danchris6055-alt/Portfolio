@@ -428,6 +428,46 @@ export async function syncWithSupabase() {
   }
 }
 
+export async function pushLocalToSupabase() {
+  if (!supabase) return { success: false, error: 'Supabase not connected' };
+  try {
+    const profile = getStorage('profile', INITIAL_PROFILE);
+    await supabase.from('profiles').upsert(profile);
+
+    const settings = getStorage('settings', INITIAL_SETTINGS);
+    await supabase.from('site_settings').upsert(settings);
+
+    const projects = getStorage('projects', INITIAL_PROJECTS);
+    if (projects.length) await supabase.from('portfolio_projects').upsert(projects);
+
+    const services = getStorage('services', INITIAL_SERVICES);
+    if (services.length) await supabase.from('services').upsert(services);
+
+    const testimonials = getStorage('testimonials', INITIAL_TESTIMONIALS);
+    if (testimonials.length) await supabase.from('testimonials').upsert(testimonials);
+
+    const categories = getStorage('categories', INITIAL_CATEGORIES);
+    if (categories.length) await supabase.from('portfolio_categories').upsert(categories);
+
+    const statistics = getStorage('statistics', INITIAL_STATISTICS);
+    if (statistics.length) await supabase.from('statistics').upsert(statistics);
+
+    const clientLogos = getStorage('client_logos', INITIAL_CLIENT_LOGOS);
+    if (clientLogos.length) await supabase.from('client_logos').upsert(clientLogos);
+
+    const visualGrid = getStorage('visual_grid', INITIAL_VISUAL_GRID);
+    await supabase.from('visual_grid').upsert(visualGrid);
+
+    const socials = getStorage('socials', INITIAL_SOCIALS);
+    if (socials.length) await supabase.from('socials').upsert(socials);
+
+    return { success: true };
+  } catch (err: any) {
+    console.error('Push to Supabase error:', err);
+    return { success: false, error: err.message };
+  }
+}
+
 // Run initial sync on load
 syncWithSupabase();
 
