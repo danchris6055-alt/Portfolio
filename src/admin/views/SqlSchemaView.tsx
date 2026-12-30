@@ -155,31 +155,55 @@ alter table visual_grid enable row level security;
 alter table socials enable row level security;
 
 -- Policies: Public read for published content
+drop policy if exists "Public read profiles" on profiles;
 create policy "Public read profiles" on profiles for select using (true);
+drop policy if exists "Public read settings" on site_settings;
 create policy "Public read settings" on site_settings for select using (true);
+drop policy if exists "Public read statistics" on statistics;
 create policy "Public read statistics" on statistics for select using (true);
+drop policy if exists "Public read services" on services;
 create policy "Public read services" on services for select using (true);
+drop policy if exists "Public read categories" on portfolio_categories;
 create policy "Public read categories" on portfolio_categories for select using (true);
+drop policy if exists "Public read projects" on portfolio_projects;
 create policy "Public read projects" on portfolio_projects for select using (true);
+drop policy if exists "Public read testimonials" on testimonials;
 create policy "Public read testimonials" on testimonials for select using (true);
+drop policy if exists "Public read client_logos" on client_logos;
 create policy "Public read client_logos" on client_logos for select using (true);
+drop policy if exists "Public read navigation" on navigation_items;
 create policy "Public read navigation" on navigation_items for select using (true);
+drop policy if exists "Public read visual_grid" on visual_grid;
 create policy "Public read visual_grid" on visual_grid for select using (true);
+drop policy if exists "Public read socials" on socials;
 create policy "Public read socials" on socials for select using (true);
 
+drop policy if exists "Public insert contact" on contact_messages;
 create policy "Public insert contact" on contact_messages for insert with check (true);
 
+drop policy if exists "Admin all profiles" on profiles;
 create policy "Admin all profiles" on profiles for all using (auth.role() = 'authenticated');
+drop policy if exists "Admin all settings" on site_settings;
 create policy "Admin all settings" on site_settings for all using (auth.role() = 'authenticated');
+drop policy if exists "Admin all statistics" on statistics;
 create policy "Admin all statistics" on statistics for all using (auth.role() = 'authenticated');
+drop policy if exists "Admin all services" on services;
 create policy "Admin all services" on services for all using (auth.role() = 'authenticated');
+drop policy if exists "Admin all categories" on portfolio_categories;
 create policy "Admin all categories" on portfolio_categories for all using (auth.role() = 'authenticated');
+drop policy if exists "Admin all projects" on portfolio_projects;
 create policy "Admin all projects" on portfolio_projects for all using (auth.role() = 'authenticated');
+drop policy if exists "Admin all testimonials" on testimonials;
 create policy "Admin all testimonials" on testimonials for all using (auth.role() = 'authenticated');
+drop policy if exists "Admin all client_logos" on client_logos;
 create policy "Admin all client_logos" on client_logos for all using (auth.role() = 'authenticated');
+drop policy if exists "Admin all navigation" on navigation_items;
 create policy "Admin all navigation" on navigation_items for all using (auth.role() = 'authenticated');
+drop policy if exists "Admin all contact" on contact_messages;
 create policy "Admin all contact" on contact_messages for all using (auth.role() = 'authenticated');
+drop policy if exists "Admin all visual_grid" on visual_grid;
 create policy "Admin all visual_grid" on visual_grid for all using (auth.role() = 'authenticated');
+drop policy if exists "Admin all socials" on socials;
 create policy "Admin all socials" on socials for all using (auth.role() = 'authenticated');
 `;
 
